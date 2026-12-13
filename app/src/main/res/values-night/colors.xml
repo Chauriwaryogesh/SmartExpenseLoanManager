@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="md_theme_primary">#9ECAFF</color>
+    <color name="md_theme_onPrimary">#00325B</color>
+    <color name="md_theme_primaryContainer">#004981</color>
+    <color name="md_theme_onPrimaryContainer">#D3E4FF</color>
+
+    <color name="md_theme_secondary">#80D5D4</color>
+    <color name="md_theme_onSecondary">#003737</color>
+    <color name="md_theme_secondaryContainer">#004F4F</color>
+    <color name="md_theme_onSecondaryContainer">#9CF1F0</color>
+
+    <color name="md_theme_tertiary">#B8C4FF</color>
+    <color name="md_theme_onTertiary">#1F2C61</color>
+
+    <color name="md_theme_background">#0F1419</color>
+    <color name="md_theme_onBackground">#E2E8F0</color>
+    <color name="md_theme_surface">#161E27</color>
+    <color name="md_theme_onSurface">#E2E8F0</color>
+    <color name="md_theme_surfaceVariant">#24303F</color>
+    <color name="md_theme_onSurfaceVariant">#94A3B8</color>
+    <color name="md_theme_outline">#334155</color>
+
+    <color name="md_theme_error">#EF9A9A</color>
+    <color name="md_theme_onError">#690005</color>
+
+    <!-- Financial Semantic Status Colors (Dark Mode) -->
+    <color name="status_paid">#4ADE80</color>
+    <color name="status_paid_bg">#123524</color>
+    <color name="status_upcoming">#FBBF24</color>
+    <color name="status_upcoming_bg">#3B2A10</color>
+    <color name="status_overdue">#F87171</color>
+    <color name="status_overdue_bg">#3D1719</color>
+    <color name="status_neutral">#94A3B8</color>
+    <color name="status_neutral_bg">#1E293B</color>
+</resources>

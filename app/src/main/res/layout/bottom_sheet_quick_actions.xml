@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/spacing_lg">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_md"
+        android:text="@string/quick_actions_title"
+        android:textAppearance="?attr/textAppearanceTitleLarge"
+        android:textColor="?attr/colorOnSurface"
+        android:textStyle="bold" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnQuickAddLoan"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/action_add_loan"
+        app:cornerRadius="12dp"
+        app:icon="@drawable/ic_loans"
+        app:iconPadding="12dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnQuickRecordPayment"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:gravity="start|center_vertical"
+        android:text="@string/action_record_payment"
+        app:cornerRadius="12dp"
+        app:icon="@drawable/ic_payment"
+        app:iconPadding="12dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnQuickAddIncome"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:gravity="start|center_vertical"
+        android:text="@string/action_add_income"
+        app:cornerRadius="12dp"
+        app:icon="@drawable/ic_transactions"
+        app:iconPadding="12dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnQuickAddExpense"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:gravity="start|center_vertical"
+        android:text="@string/action_add_expense"
+        app:cornerRadius="12dp"
+        app:icon="@drawable/ic_transactions"
+        app:iconPadding="12dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnQuickAddBudget"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:gravity="start|center_vertical"
+        android:text="@string/action_add_budget"
+        app:cornerRadius="12dp"
+        app:icon="@drawable/ic_budget"
+        app:iconPadding="12dp" />
+
+</LinearLayout>

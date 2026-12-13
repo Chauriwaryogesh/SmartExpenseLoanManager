@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Expense &amp; Loan Manager</string>
+    <string name="app_tagline">Loans, EMIs, Budgets &amp; Expenses in One Place</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_loans">Loans</string>
+    <string name="nav_transactions">Transactions</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Quick Actions -->
+    <string name="quick_actions_title">Quick Actions</string>
+    <string name="action_add_loan">Add Loan</string>
+    <string name="action_add_income">Add Income</string>
+    <string name="action_add_expense">Add Expense</string>
+    <string name="action_record_payment">Record Payment</string>
+    <string name="action_add_budget">Add Budget</string>
+
+    <!-- Authentication -->
+    <string name="login_welcome">Manage Your Finances Smartly</string>
+    <string name="login_subtitle">Track Credit Card Loans, Jumbo EMIs, Policy Loans, Expenses &amp; Budgets with secure cloud sync.</string>
+    <string name="btn_continue_google">Continue with Google</string>
+    <string name="login_privacy_note">Your financial records are privately stored in your personal Firebase account.</string>
+    <string name="error_web_client_id_missing">Google Sign-In is not configured yet. Add your google-services.json with a valid Web Client ID.</string>
+
+    <!-- Profile Setup -->
+    <string name="profile_setup_title">Profile Setup</string>
+    <string name="profile_edit_title">User Profile</string>
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_email">Email Address</string>
+    <string name="hint_mobile">Mobile Number (Optional)</string>
+    <string name="hint_currency">Currency</string>
+    <string name="hint_timezone">Timezone</string>
+    <string name="btn_save_profile">Save Profile</string>
+    <string name="btn_logout">Log Out</string>
+    <string name="btn_delete_account">Delete Account &amp; Data</string>
+
+    <!-- Dialogs & Feedback -->
+    <string name="logout_confirm_title">Log Out?</string>
+    <string name="logout_confirm_message">You can sign back in anytime with your Google account. Any unsynced local entries will wait until you sign in again.</string>
+    <string name="delete_account_title">Delete Account Permanently?</string>
+    <string name="delete_account_message">This will reauthenticate your Google account and permanently delete your profile, loans, EMI schedules, payments, budgets, and transactions. This action cannot be undone.</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="delete">Delete</string>
+
+    <!-- Settings -->
+    <string name="settings_account_section">Account</string>
+    <string name="settings_preferences_section">Preferences</string>
+    <string name="settings_dark_mode">Dark Mode</string>
+    <string name="settings_reminders">Notifications &amp; Reminders</string>
+    <string name="settings_data_export">Data Export (PDF / CSV)</string>
+    <string name="settings_about">About Application</string>
+
+    <!-- Empty states (Phase 1 wired screens) -->
+    <string name="dashboard_empty_title">Welcome to Your Financial Hub</string>
+    <string name="dashboard_empty_subtitle">Use the + button to add your first loan, income, expense, or monthly budget.</string>
+    <string name="loans_empty_title">No Loans Added Yet</string>
+    <string name="loans_empty_subtitle">Add Credit Card, Jumbo, Policy, Personal, or Custom loans to track EMIs and balances.</string>
+    <string name="transactions_empty_title">No Transactions Recorded</string>
+    <string name="transactions_empty_subtitle">Record daily incomes and expenses to track cash flow and monthly budgets.</string>
+    <string name="reports_empty_title">Reports &amp; Analytics</string>
+    <string name="reports_empty_subtitle">Add loans and transactions to generate monthly reports, charts, and PDF/CSV exports.</string>
+</resources>

@@ -1,0 +1,160 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Deny all public / unauthenticated access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isOwnerUnchanged(userId) {
+      return !('userId' in request.resource.data)
+          || request.resource.data.userId == userId;
+    }
+
+    function isAccountPendingDeletion(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId))
+          && get(/databases/$(database)/documents/users/$(userId)).data.accountStatus == 'PENDING_DELETION';
+    }
+
+    function isValidNonNegativeNumber(val) {
+      return (val is int || val is float) && val >= 0;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // User root document (profile & settings metadata)
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+          && request.resource.data.userId == userId
+          && isValidString(request.resource.data.email, 3, 254)
+          && isValidString(request.resource.data.currency, 3, 5)
+          && isValidString(request.resource.data.timezone, 3, 64);
+      allow update: if isOwner(userId)
+          && request.resource.data.userId == resource.data.userId
+          && request.resource.data.userId == userId;
+      allow delete: if isOwner(userId);
+
+      // Profile & Settings sub-documents
+      match /profile/{docId} {
+        allow read, create, update: if isOwner(userId) && isOwnerUnchanged(userId);
+        allow delete: if isOwner(userId) && isAccountPendingDeletion(userId);
+      }
+
+      match /settings/{docId} {
+        allow read, create, update: if isOwner(userId) && isOwnerUnchanged(userId);
+        allow delete: if isOwner(userId) && isAccountPendingDeletion(userId);
+      }
+
+      // Loans collection - prevent accidental deletion of financial history
+      match /loans/{loanId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+            && request.resource.data.userId == userId
+            && isValidString(request.resource.data.loanName, 1, 120)
+            && isValidString(request.resource.data.loanType, 1, 50)
+            && isValidNonNegativeNumber(request.resource.data.principalAmountPaise)
+            && request.resource.data.loanStatus in ['ACTIVE', 'PAID', 'OVERDUE', 'CLOSED', 'CANCELLED'];
+        allow update: if isOwner(userId)
+            && request.resource.data.userId == resource.data.userId
+            && request.resource.data.loanStatus in ['ACTIVE', 'PAID', 'OVERDUE', 'CLOSED', 'CANCELLED'];
+        allow delete: if isOwner(userId) && isAccountPendingDeletion(userId);
+
+        // Loan details sub-document
+        match /loanDetails/{detailId} {
+          allow read, create, update: if isOwner(userId) && isOwnerUnchanged(userId);
+          allow delete: if isOwner(userId) && isAccountPendingDeletion(userId);
+        }
+
+        // EMI Schedule subcollection
+        match /emiSchedule/{emiId} {
+          allow read: if isOwner(userId);
+          allow create, update: if isOwner(userId)
+              && request.resource.data.loanId == loanId
+              && isValidNonNegativeNumber(request.resource.data.totalDuePaise)
+              && request.resource.data.status in ['UPCOMING', 'DUE_TODAY', 'PARTIALLY_PAID', 'PAID', 'OVERDUE', 'CANCELLED'];
+          allow delete: if isOwner(userId) && isAccountPendingDeletion(userId);
+        }
+
+        // Payments subcollection (immutable history: reversals update status + append auditEvents)
+        match /payments/{paymentId} {
+          allow read: if isOwner(userId);
+          allow create: if isOwner(userId)
+              && request.resource.data.loanId == loanId
+              && isValidNonNegativeNumber(request.resource.data.paymentAmountPaise)
+              && request.resource.data.paymentStatus in ['RECORDED', 'CONFIRMED', 'REVERSED']
+              && request.resource.data.userRecorded == true;
+          allow update: if isOwner(userId)
+              && request.resource.data.loanId == resource.data.loanId
+              && request.resource.data.paymentStatus in ['RECORDED', 'CONFIRMED', 'REVERSED'];
+          allow delete: if isOwner(userId) && isAccountPendingDeletion(userId);
+        }
+
+        // Audit Events subcollection (append-only immutable trail)
+        match /auditEvents/{eventId} {
+          allow read: if isOwner(userId);
+          allow create: if isOwner(userId)
+              && request.resource.data.loanId == loanId
+              && isValidString(request.resource.data.reason, 1, 500);
+          allow update: if false;
+          allow delete: if isOwner(userId) && isAccountPendingDeletion(userId);
+        }
+      }
+
+      // Incomes collection
+      match /incomes/{incomeId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+            && request.resource.data.userId == userId
+            && isValidString(request.resource.data.title, 1, 120)
+            && isValidNonNegativeNumber(request.resource.data.amountPaise);
+        allow update: if isOwner(userId)
+            && request.resource.data.userId == resource.data.userId;
+        allow delete: if isOwner(userId);
+      }
+
+      // Expenses collection
+      match /expenses/{expenseId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+            && request.resource.data.userId == userId
+            && isValidString(request.resource.data.title, 1, 120)
+            && isValidNonNegativeNumber(request.resource.data.amountPaise);
+        allow update: if isOwner(userId)
+            && request.resource.data.userId == resource.data.userId;
+        allow delete: if isOwner(userId);
+      }
+
+      // Budgets collection
+      match /budgets/{budgetId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+            && request.resource.data.userId == userId
+            && isValidNonNegativeNumber(request.resource.data.limitAmountPaise);
+        allow delete: if isOwner(userId);
+      }
+
+      // Reminders collection
+      match /reminders/{reminderId} {
+        allow read, create, update, delete: if isOwner(userId) && isOwnerUnchanged(userId);
+      }
+
+      // Monthly Reports cache collection
+      match /monthlyReports/{reportId} {
+        allow read, create, update: if isOwner(userId) && isOwnerUnchanged(userId);
+        allow delete: if isOwner(userId) && isAccountPendingDeletion(userId);
+      }
+    }
+  }
+}
